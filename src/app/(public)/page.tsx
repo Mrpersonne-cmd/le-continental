@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+
 export default function HomePage() {
-  return <div className="p-6">Accueil Le Continental</div>;
+  redirect("/connexion");
 }

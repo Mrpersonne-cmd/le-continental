@@ -1,7 +1,9 @@
+import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import type { Profile, Role, UserRole } from "@/types";
 
 export async function getCurrentUser() {
+  await connection();
   const supabase = await createClient();
 
   const {
