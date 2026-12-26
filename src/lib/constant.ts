@@ -13,3 +13,5 @@ export const ORDER_STATUS = {
 } as const;
 
 export const APP_NAME = "Le Continental";
+
+export const LOW_STOCK_THRESHOLD = 3;

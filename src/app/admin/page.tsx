@@ -4,7 +4,6 @@ import {
   Archive,
   Banknote,
   ChevronRight,
-  Megaphone,
   Shapes,
   ShoppingBag,
   ShoppingCart,
@@ -12,20 +11,34 @@ import {
   Users,
   Warehouse,
 } from "lucide-react";
+import { NotifyClientsTrigger } from "@/components/admin/notify-clients-modal";
+import { NotifyInterestedTrigger } from "@/components/admin/notify-interested-modal";
 
 // Données d'exemple (à remplacer ensuite par les requêtes Supabase)
 const outOfStockAlerts = [
   {
     id: "1",
     name: "Chemise Lin Bamiléké Traditionnelle Broderie",
-    requestsCount: 4,
     stock: 0,
+    interestedClients: [
+      { id: "c1", fullName: "Awa Michelle Mbarga", phone: "+237 677 89 45 12" },
+      { id: "c2", fullName: "Jean-Pierre Kamga", phone: "+237 655 20 33 99" },
+      { id: "c3", fullName: "Marcelle Fotso", phone: "+237 694 12 58 74" },
+      { id: "c4", fullName: "Alain Patrick Nguema", phone: "+237 670 98 44 33" },
+    ],
   },
   {
     id: "2",
     name: "Robe Kaba Moderne Wax Africain Douala",
-    requestsCount: 6,
     stock: 0,
+    interestedClients: [
+      { id: "c5", fullName: "Béatrice Manga", phone: "+237 699 44 11 22" },
+      { id: "c6", fullName: "Clarisse Ndong", phone: "+237 672 15 63 80" },
+      { id: "c7", fullName: "Sandrine Etoundi", phone: "+237 690 31 40 19" },
+      { id: "c8", fullName: "Mireille Nkeng", phone: "+237 656 77 12 04" },
+      { id: "c9", fullName: "Hélène Fouda", phone: "+237 678 55 91 27" },
+      { id: "c10", fullName: "Nadine Tchatchoua", phone: "+237 691 28 64 53" },
+    ],
   },
 ];
 
@@ -254,31 +267,8 @@ export default function AdminPage() {
           </Link>
         </div>
 
-        {/* 6e module pleine largeur : Notifier tous les clients */}
-        <button
-          type="button"
-          className="flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 text-left shadow-xs transition hover:border-teal-600/40"
-        >
-          <div className="flex items-center gap-3.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal-100 bg-teal-50 text-teal-700">
-              <Megaphone className="h-5 w-5" />
-            </span>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-bold text-slate-900">
-                  Notifier tous les clients
-                </span>
-                <span className="rounded-full bg-teal-100 px-2 py-0.5 text-[11px] font-semibold text-teal-800">
-                  Diffusion
-                </span>
-              </div>
-              <p className="mt-1 text-xs text-slate-500">
-                Diffusion push &amp; SMS • 342 clients
-              </p>
-            </div>
-          </div>
-          <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
-        </button>
+        {/* 6e module pleine largeur : Notifier tous les clients + popup */}
+        <NotifyClientsTrigger clientsCount={342} />
       </section>
 
       {/* Alertes & Urgences Réappro */}
@@ -304,7 +294,7 @@ export default function AdminPage() {
           {outOfStockAlerts.map((item) => (
             <div
               key={item.id}
-              className="rounded-2xl border border-slate-200/80 border-l-4 border-l-red-500 bg-white p-4 shadow-xs"
+              className="rounded-2xl border border-slate-200/80 border-l-4 border-l-red-700 bg-white p-4 shadow-xs"
             >
               <div className="flex gap-3.5">
                 {/* Emplacement image produit */}
@@ -320,7 +310,7 @@ export default function AdminPage() {
                       Rupture de Stock
                     </span>
                     <span className="text-xs text-slate-600">
-                      {item.requestsCount} demandes clients
+                      {item.interestedClients.length} demandes clients
                     </span>
                   </div>
                   <p className="mt-1 text-xs font-medium text-red-600">
@@ -329,13 +319,11 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-teal-200 bg-teal-50 py-2.5 text-xs font-semibold text-teal-700 transition hover:bg-teal-100"
-              >
-                <Megaphone className="h-3.5 w-3.5" />
-                <span>Notifier les intéressés ({item.requestsCount})</span>
-              </button>
+              <NotifyInterestedTrigger
+                productName={item.name}
+                stock={item.stock}
+                clients={item.interestedClients}
+              />
             </div>
           ))}
         </div>

@@ -1,3 +1,5 @@
+import { ProductsManager } from "@/components/admin/products-manager";
+
 export default function AdminProduitsPage() {
-  return <div className="p-6">Gestion des produits</div>;
+  return <ProductsManager />;
 }

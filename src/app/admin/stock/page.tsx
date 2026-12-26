@@ -1,3 +1,5 @@
+import { StockManager } from "@/components/admin/stock-manager";
+
 export default function AdminStockPage() {
-  return <div className="p-6">Gestion du stock</div>;
+  return <StockManager />;
 }

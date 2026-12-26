@@ -1,3 +1,5 @@
+import { SellersManager } from "@/components/admin/sellers-manager";
+
 export default function AdminVendeursPage() {
-  return <div className="p-6">Gestion vendeurs</div>;
+  return <SellersManager />;
 }
